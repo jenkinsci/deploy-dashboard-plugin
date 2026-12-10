@@ -5,16 +5,19 @@ import hudson.EnvVars;
 import hudson.Extension;
 import hudson.FilePath;
 import hudson.Launcher;
+import hudson.model.AbstractBuild;
 import hudson.model.AbstractProject;
 import hudson.model.Run;
 import hudson.model.TaskListener;
 import hudson.tasks.BuildStepDescriptor;
 import hudson.tasks.Builder;
+import hudson.util.FormValidation;
 import java.io.IOException;
 import jenkins.model.RunAction2;
 import jenkins.tasks.SimpleBuildStep;
 import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundConstructor;
+import org.kohsuke.stapler.QueryParameter;
 
 public class Deployment extends Builder implements SimpleBuildStep {
 
@@ -43,9 +46,11 @@ public class Deployment extends Builder implements SimpleBuildStep {
             @NonNull Launcher launcher,
             @NonNull TaskListener listener
     ) throws InterruptedException, IOException {
+        // Pipeline interpolates variables in Groovy; other job types rely on the step to expand them.
+        boolean expand = run instanceof AbstractBuild;
         run.addAction(new DeploymentAction(
-                env,
-                buildNumber
+                expand ? environment.expand(env) : env,
+                expand ? environment.expand(buildNumber) : buildNumber
         ));
     }
 
@@ -61,6 +66,14 @@ public class Deployment extends Builder implements SimpleBuildStep {
         @Override
         public boolean isApplicable(Class<? extends AbstractProject> t) {
             return true;
+        }
+
+        public FormValidation doCheckEnv(@QueryParameter String value) {
+            return FormValidation.validateRequired(value);
+        }
+
+        public FormValidation doCheckBuildNumber(@QueryParameter String value) {
+            return FormValidation.validateRequired(value);
         }
     }
 
