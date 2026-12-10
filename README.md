@@ -54,6 +54,10 @@ node {
 }
 ```
 
+#### Freestyle job | Add a new release to the environment
+Add the **Deployment** build step to the job and fill in **Environment** and **Release**.
+Both fields expand build variables, e.g. `${version}` for a build parameter or `1.0.${BUILD_NUMBER}`.
+
 
 
 ## Add action button feature
