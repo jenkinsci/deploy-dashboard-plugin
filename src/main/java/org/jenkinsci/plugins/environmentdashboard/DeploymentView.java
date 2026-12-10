@@ -5,6 +5,7 @@ import hudson.Extension;
 import hudson.Util;
 import hudson.model.Job;
 import hudson.model.ListView;
+import hudson.model.Run;
 import hudson.model.TopLevelItem;
 import hudson.model.ViewDescriptor;
 import hudson.util.FormValidation;
@@ -17,8 +18,6 @@ import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
 import net.sf.json.JSONObject;
 import org.jenkinsci.plugins.environmentdashboard.Deployment.DeploymentAction;
-import org.jenkinsci.plugins.workflow.job.WorkflowJob;
-import org.jenkinsci.plugins.workflow.job.WorkflowRun;
 import org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.QueryParameter;
@@ -31,7 +30,7 @@ public class DeploymentView extends ListView {
     }
 
     private List<Unit.Environment> getEnvs(TopLevelItem item) {
-        List<WorkflowRun> runs = Collections.emptyList();
+        List<? extends Run<?, ?>> runs = Collections.emptyList();
         if (item instanceof WorkflowMultiBranchProject) {
             runs = ((WorkflowMultiBranchProject) item)
                     .getItems()
@@ -39,8 +38,8 @@ public class DeploymentView extends ListView {
                     .map(Job::getBuilds)
                     .flatMap(Collection::stream)
                     .collect(Collectors.toList());
-        } else if (item instanceof WorkflowJob) {
-            runs = ((WorkflowJob) item).getBuilds();
+        } else if (item instanceof Job) {
+            runs = ((Job<?, ?>) item).getBuilds();
         }
 
         return runs
