@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.cloudbees.hudson.plugins.folder.Folder;
 import hudson.model.FreeStyleBuild;
 import hudson.model.FreeStyleProject;
 import java.util.List;
@@ -73,5 +74,17 @@ class DeploymentViewTest {
             assertTrue(page.getWebResponse().getContentAsString().contains("2.0.0"),
                     "freestyle deployment must be shown on the dashboard");
         }
+    }
+
+    @Test
+    void viewIgnoresItemsThatAreNotJobs(JenkinsRule j) throws Exception {
+        j.createProject(Folder.class, "folder");
+
+        DeploymentView view = new DeploymentView("folders");
+        j.jenkins.addView(view);
+        view.setIncludeRegex(".*");
+
+        assertEquals(1, view.getItems().size());
+        assertTrue(view.getUnits(view.getItems()).isEmpty(), "a folder has no deployments of its own");
     }
 }
