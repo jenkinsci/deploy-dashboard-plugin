@@ -15,6 +15,7 @@
     <properties>
         <jenkins.baseline>2.568</jenkins.baseline>
         <jenkins.version>${jenkins.baseline}.2</jenkins.version>
+        <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
     </properties>
 
     <parent>
