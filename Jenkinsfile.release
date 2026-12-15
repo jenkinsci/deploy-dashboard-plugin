@@ -30,7 +30,10 @@ node() {
     stage('Release') {
         withCredentials([usernamePassword(credentialsId: "user-nc-jenkins.io", usernameVariable: 'RELEASE_USERNAME', passwordVariable: 'RELEASE_PASSWORD')]) {
             sshagent(["ssh-nc-github"]) {
-                sh "./mvnw --show-version --settings release-settings.xml -Drepo.login=${env.RELEASE_USERNAME} -Drepo.pwd=${env.RELEASE_PASSWORD} release:prepare release:perform"
+                // Tests are skipped here: ci.jenkins.io runs them on every
+                // commit of master, and the tests that load a configuration
+                // page need fonts, which a release agent may not have.
+                sh "./mvnw --show-version --settings release-settings.xml -Drepo.login=${env.RELEASE_USERNAME} -Drepo.pwd=${env.RELEASE_PASSWORD} -Darguments=-DskipTests release:prepare release:perform"
             }
         }
     }
