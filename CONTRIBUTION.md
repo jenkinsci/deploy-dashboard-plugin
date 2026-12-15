@@ -18,8 +18,6 @@ This command will build the plugin. The `hpi` file you can find in the `target` 
 
 ## Release (Only for Plugin's maintainers)
 
-Official documentation: [Performing a Plugin Release](https://jenkins.io/doc/developer/publishing/releasing/)
-
-There is `Jenkinsfile.release` file in the root directory which you can use as jenkins pipeline
+Releases are made through the `cd` workflow in GitHub Actions; the steps are in [docs/RELEASE.md](docs/RELEASE.md).
 
 P.S. It usually takes time when the new version appears in the jenkins registry search.
