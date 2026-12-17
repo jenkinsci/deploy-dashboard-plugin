@@ -9,9 +9,13 @@ The plugin is released through GitHub Actions, as described in
 3. Open the [cd workflow](https://github.com/jenkinsci/deploy-dashboard-plugin/actions/workflows/cd.yaml) and click **Run workflow**.
    Tick **validate_only** to draft the release notes without releasing.
 
-The workflow deploys the plugin to the Jenkins Artifactory, creates the Git tag and publishes the GitHub release.
+The workflow publishes the plugin to the Jenkins plugin repository (repo.jenkins-ci.org), from where the update center picks it up.
+It also creates the Git tag and publishes the GitHub release.
 
 Versions are generated and have the form `123.vabcdef456789`: the number of commits on `master` and the commit hash.
+Semantic versions such as `0.2.1` are not used: they were chosen by `maven-release-plugin`, which this workflow does not run,
+and the Jenkins documentation advises against imitating them with CD, because the version prefix would have to be raised
+by hand in exactly the right pull request.
 To see the version a release of the current commit would get:
 
 ```shell
