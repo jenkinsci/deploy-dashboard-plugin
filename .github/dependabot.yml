@@ -5,6 +5,14 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Dependabot regenerates the Maven Wrapper with Maven Central as the only
+      # repository, so it cannot resolve the Jenkins parent POM and the whole run
+      # is marked failed: https://github.com/dependabot/dependabot-core/issues/15933
+      # Until that is fixed, bump the wrapper by hand:
+      # ./mvnw wrapper:wrapper -Dmaven=<version> -Dtype=only-script
+      - dependency-name: "org.apache.maven:apache-maven"
+      - dependency-name: "org.apache.maven.wrapper:maven-wrapper"
   - package-ecosystem: github-actions
     directory: /
     schedule:
