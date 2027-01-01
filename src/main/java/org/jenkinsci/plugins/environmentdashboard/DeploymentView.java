@@ -44,7 +44,8 @@ public class DeploymentView extends ListView {
 
         return runs
                 .stream()
-                .map(run -> run.getAction(DeploymentAction.class))
+                .map(run -> run.getActions(DeploymentAction.class))
+                .flatMap(List::stream)
                 .filter(Objects::nonNull)
                 .filter(action -> Util.fixEmptyAndTrim(action.getEnv()) != null)
                 .collect(Collectors.groupingBy(DeploymentAction::getEnv))
